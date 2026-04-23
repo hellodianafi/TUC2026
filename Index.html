@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas & Uber Cup 2026 — Statistik Skuad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07080f;
+  --card: #0e0f1a;
+  --card2: #141525;
+  --border: rgba(255,255,255,0.06);
+  --border-hi: rgba(255,255,255,0.12);
+  --gold: #f5c842;
+  --gold-dim: rgba(245,200,66,.12);
+  --gold-mid: rgba(245,200,66,.3);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,.1);
+  --rose: #fb7185;
+  --rose-dim: rgba(251,113,133,.1);
+  --text: #eceaf4;
+  --muted: #6b6d85;
+  --muted2: #9092ab;
+  --male: #60a5fa;
+  --female: #f472b6;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle grid bg */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  position:relative;
+  z-index:1;
+  padding: 72px 24px 56px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-hi),transparent);
+}
+.glow-orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+}
+.glow-1{width:500px;height:300px;background:rgba(245,200,66,.07);top:-60px;left:50%;transform:translateX(-50%);}
+.glow-2{width:300px;height:200px;background:rgba(45,212,191,.06);top:20px;left:10%;}
+.glow-3{width:300px;height:200px;background:rgba(251,113,133,.05);top:20px;right:10%;}
+
+.hero-eyebrow {
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold-dim);border:1px solid var(--gold-mid);
+  border-radius:100px;padding:5px 16px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;
+}
+.hero-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,9vw,96px);
+  line-height:.95;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.hero-title em { color:var(--gold); font-style:italic; }
+.hero-subtitle {
+  font-size:clamp(13px,2vw,16px);
+  color:var(--muted2);
+  margin-top:16px;
+  max-width:500px;
+  margin-left:auto;margin-right:auto;
+  line-height:1.6;
+}
+
+.hero-stats {
+  display:flex;justify-content:center;gap:0;
+  flex-wrap:wrap;
+  margin-top:40px;
+  border:1px solid var(--border-hi);
+  border-radius:16px;
+  overflow:hidden;
+  max-width:680px;
+  margin-left:auto;margin-right:auto;
+}
+.hs {
+  flex:1;min-width:120px;padding:20px 16px;
+  background:var(--card);
+  border-right:1px solid var(--border);
+  text-align:center;
+}
+.hs:last-child{border-right:none;}
+.hs-n{font-family:'Inconsolata',monospace;font-size:36px;font-weight:600;color:var(--gold);line-height:1;}
+.hs-l{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:5px;}
+
+/* ── NAV ─────────────────────────────────────────── */
+.nav {
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,8,15,.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.nav-inner {
+  max-width:1100px;margin:0 auto;
+  display:flex;gap:0;align-items:center;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-btn {
+  background:none;border:none;
+  color:var(--muted);font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:500;
+  padding:14px 20px;cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .2s,border-color .2s;
+}
+.nav-btn:hover{color:var(--text);}
+.nav-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+/* ── MAIN ─────────────────────────────────────────── */
+main{position:relative;z-index:1;}
+.section{display:none;padding:48px 24px 72px;max-width:1100px;margin:0 auto;}
+.section.active{display:block;}
+
+.section-head{margin-bottom:36px;}
+.section-tag{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:8px;
+}
+.section-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,4vw,38px);
+  line-height:1.1;color:var(--text);
+}
+.section-desc{font-size:14px;color:var(--muted2);margin-top:8px;line-height:1.6;max-width:600px;}
+
+/* ── SEARCH / FILTER ─────────────────────────────── */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+.search-wrap{position:relative;flex:1;min-width:200px;}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;}
+.search-input{
+  width:100%;background:var(--card);border:1px solid var(--border-hi);
+  border-radius:10px;color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-size:14px;
+  padding:10px 14px 10px 36px;outline:none;
+  transition:border-color .2s;
+}
+.search-input:focus{border-color:var(--gold-mid);}
+.filter-btn{
+  background:var(--card);border:1px solid var(--border-hi);
+  border-radius:10px;color:var(--muted2);
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:500;
+  padding:10px 16px;cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.filter-btn:hover,.filter-btn.on{background:var(--gold-dim);border-color:var(--gold-mid);color:var(--gold);}
+
+/* ── VETERAN TABLE ─────────────────────────────────── */
+.vtable{width:100%;border-collapse:collapse;font-size:13px;}
+.vtable thead tr{background:var(--card2);}
+.vtable th{
+  padding:10px 14px;text-align:left;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);
+}
+.vtable td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.vtable tbody tr:hover{background:rgba(255,255,255,.02);}
+.vtable tbody tr:last-child td{border-bottom:none;}
+
+.rank-cell{width:44px;text-align:center;}
+.rbadge{
+  width:30px;height:30px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Inconsolata',monospace;font-size:13px;font-weight:700;
+}
+.r1{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid rgba(245,200,66,.4);}
+.r2{background:rgba(176,190,197,.1);color:#b0bec5;border:1px solid #b0bec5;}
+.r3{background:rgba(161,136,127,.1);color:#a1887f;border:1px solid #a1887f;}
+.rn{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--border);}
+
+.name-cell .pname{font-weight:600;color:var(--text);font-size:14px;}
+.name-cell .pcountry{font-size:12px;color:var(--muted);margin-top:1px;}
+
+.age-badge{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:6px;padding:2px 8px;
+  font-family:'Inconsolata',monospace;font-size:12px;color:var(--muted2);
+}
+.gender-m{color:var(--male);}
+.gender-f{color:var(--female);}
+
+.editions-cell{font-family:'Inconsolata',monospace;font-size:22px;font-weight:600;color:var(--gold);}
+.editions-sub{font-size:10px;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-weight:400;}
+
+.year-pip{
+  display:inline-block;padding:2px 6px;border-radius:4px;
+  font-family:'Inconsolata',monospace;font-size:11px;font-weight:600;
+  margin:1px;
+}
+.yp-on{background:rgba(245,200,66,.12);color:var(--gold);border:1px solid rgba(245,200,66,.3);}
+.yp-off{background:rgba(255,255,255,.03);color:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.07);}
+.yp-cur{background:rgba(45,212,191,.15);color:var(--teal);border:1px solid rgba(45,212,191,.4);}
+
+.streak-vis{display:flex;gap:3px;align-items:center;}
+.sv-seg{height:5px;border-radius:3px;flex:1;min-width:8px;}
+.sv-on{background:var(--gold);}
+.sv-off{background:rgba(255,255,255,.08);}
+
+/* ── DEBUTER CARDS ─────────────────────────────────── */
+.country-section{margin-bottom:40px;}
+.cs-header{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 20px;
+  background:var(--card);border:1px solid var(--border-hi);
+  border-radius:14px 14px 0 0;
+  cursor:pointer;
+  transition:background .2s;
+}
+.cs-header:hover{background:var(--card2);}
+.cs-flag{font-size:28px;line-height:1;}
+.cs-country-name{font-size:17px;font-weight:600;}
+.cs-count{
+  margin-left:auto;
+  background:var(--gold-dim);border:1px solid var(--gold-mid);
+  color:var(--gold);border-radius:100px;
+  padding:3px 12px;font-size:12px;font-weight:600;
+}
+.cs-body{
+  border:1px solid var(--border-hi);border-top:none;
+  border-radius:0 0 14px 14px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1px;
+  background:var(--border);
+}
+.cs-body.collapsed{display:none;}
+.dcard{
+  background:var(--card);padding:16px 18px;
+  transition:background .2s;
+  display:flex;flex-direction:column;gap:4px;
+}
+.dcard:hover{background:var(--card2);}
+.dcard-name{font-weight:600;font-size:14px;color:var(--text);}
+.dcard-meta{display:flex;gap:6px;align-items:center;}
+.dcard-age{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:5px;padding:1px 7px;
+  font-family:'Inconsolata',monospace;font-size:12px;color:var(--muted2);
+}
+.dcard-gender{font-size:11px;font-weight:600;}
+.dcard-debut{font-size:11px;color:var(--teal);}
+
+/* ── SUMMARY CARDS ─────────────────────────────────── */
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:32px;}
+.sum-card{
+  background:var(--card);border:1px solid var(--border-hi);
+  border-radius:14px;padding:24px;
+}
+.sum-n{font-family:'Inconsolata',monospace;font-size:42px;font-weight:600;line-height:1;}
+.sum-n.gold{color:var(--gold);}
+.sum-n.teal{color:var(--teal);}
+.sum-n.rose{color:var(--rose);}
+.sum-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;}
+
+/* ── LEGEND ─────────────────────────────────────────── */
+.legend-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;}
+.lcard{
+  background:var(--card);border:1px solid rgba(245,200,66,.2);
+  border-radius:12px;padding:18px 20px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s,transform .15s;
+}
+.lcard::before{
+  content:'';position:absolute;top:0;right:0;
+  width:60px;height:60px;
+  background:radial-gradient(circle at top right,rgba(245,200,66,.08),transparent 70%);
+  pointer-events:none;
+}
+.lcard:hover{border-color:var(--gold);transform:translateY(-2px);}
+.lcard-flag{font-size:20px;margin-bottom:6px;}
+.lcard-name{font-weight:700;font-size:15px;color:var(--text);margin-bottom:4px;}
+.lcard-country{font-size:12px;color:var(--muted);margin-bottom:10px;}
+.lcard-age{
+  position:absolute;top:16px;right:16px;
+  font-family:'Inconsolata',monospace;font-size:12px;
+  color:var(--muted);background:var(--card2);
+  border:1px solid var(--border);border-radius:5px;padding:1px 7px;
+}
+.lcard-years{display:flex;gap:3px;flex-wrap:wrap;}
+
+.pagination{display:flex;gap:6px;margin-top:20px;justify-content:center;flex-wrap:wrap;}
+.pg-btn{
+  background:var(--card);border:1px solid var(--border-hi);color:var(--muted2);
+  border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;transition:all .15s;
+}
+.pg-btn:hover,.pg-btn.on{background:var(--gold-dim);border-color:var(--gold-mid);color:var(--gold);}
+
+/* ── UTILITY ─────────────────────────────────────────── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border-hi),transparent);margin:8px 0 32px;}
+footer{
+  position:relative;z-index:1;text-align:center;padding:32px 24px;
+  border-top:1px solid var(--border);font-size:12px;color:var(--muted);
+}
+
+/* animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeIn .4s ease forwards;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+  <div class="glow-orb glow-3"></div>
+  <div class="hero-eyebrow">🏸 Thomas &amp; Uber Cup 2026</div>
+  <h1 class="hero-title">Statistik<br><em>Skuad</em></h1>
+  <p class="hero-subtitle">Analisis keikutsertaan pemain di edisi 2026 — veteran yang kembali, debutan baru, dan rekor beruntun dari 6 edisi (2016–2026).</p>
+  <div class="hero-stats">
+    <div class="hs"><span class="hs-n">299</span><div class="hs-l">Total Pemain</div></div>
+    <div class="hs"><span class="hs-n">160</span><div class="hs-l">Returning</div></div>
+    <div class="hs"><span class="hs-n">139</span><div class="hs-l">Debutan</div></div>
+    <div class="hs"><span class="hs-n">8</span><div class="hs-l">6-Edisi Legend</div></div>
+    <div class="hs"><span class="hs-n">22</span><div class="hs-l">Negara</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('veterans')">🔥 Veteran Beruntun</button>
+    <button class="nav-btn" onclick="showSection('legends')">🏆 All-6-Edition</button>
+    <button class="nav-btn" onclick="showSection('debuters')">🌟 Debutan 2026</button>
+  </div>
+</nav>
+
+<!-- SECTION: VETERANS -->
+<main>
+<section class="section active" id="sec-veterans">
+  <div class="section-head">
+    <div class="section-tag">Keikutsertaan Beruntun</div>
+    <h2 class="section-h">Pemain Paling Berpengalaman di TUC 2026</h2>
+    <p class="section-desc">Semua pemain yang tampil di Thomas &amp; Uber Cup 2026 diurutkan berdasarkan total keikutsertaan (termasuk edisi sebelumnya) dari yang terbanyak. Hanya menampilkan pemain yang sudah pernah tampil sebelumnya.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-input" id="vet-search" type="text" placeholder="Cari nama pemain atau negara..." oninput="renderVeterans()">
+    </div>
+    <button class="filter-btn" id="f-all" onclick="setGender('all')" >Semua</button>
+    <button class="filter-btn" id="f-m" onclick="setGender('M')">🔵 Putra</button>
+    <button class="filter-btn" id="f-f" onclick="setGender('F')">🩷 Putri</button>
+  </div>
+
+  <div style="overflow-x:auto">
+    <table class="vtable">
+      <thead>
+        <tr>
+          <th class="rank-cell">#</th>
+          <th>Pemain</th>
+          <th>Negara</th>
+          <th>Usia</th>
+          <th>Total Edisi</th>
+          <th>Riwayat</th>
+          <th>Streak</th>
+        </tr>
+      </thead>
+      <tbody id="vet-body"></tbody>
+    </table>
+  </div>
+  <div class="pagination" id="vet-pag"></div>
+</section>
+
+<!-- SECTION: LEGENDS -->
+<section class="section" id="sec-legends">
+  <div class="section-head">
+    <div class="section-tag">Legenda Semua Edisi</div>
+    <h2 class="section-h">8 Pemain Tanpa Absen: 2016–2026</h2>
+    <p class="section-desc">Mereka tampil di semua 6 edisi Thomas &amp; Uber Cup dari 2016 hingga 2026 tanpa pernah absen satu pun — pencapaian luar biasa dalam sejarah olahraga beregu bulu tangkis.</p>
+  </div>
+  <div class="sum-grid">
+    <div class="sum-card"><span class="sum-n gold">8</span><div class="sum-label">Pemain Tampil Semua 6 Edisi</div></div>
+    <div class="sum-card"><span class="sum-n teal">6</span><div class="sum-label">Edisi Berturut-turut (2016–2026)</div></div>
+    <div class="sum-card"><span class="sum-n rose">4</span><div class="sum-label">Negara Berbeda</div></div>
+  </div>
+  <div class="legend-cards" id="legend-grid"></div>
+</section>
+
+<!-- SECTION: DEBUTERS -->
+<section class="section" id="sec-debuters">
+  <div class="section-head">
+    <div class="section-tag">Wajah Baru</div>
+    <h2 class="section-h">139 Debutan Thomas &amp; Uber Cup 2026</h2>
+    <p class="section-desc">Pemain yang pertama kali masuk skuad Thomas &amp; Uber Cup di edisi 2026, dikelompokkan per negara dari yang paling banyak menampilkan debutan.</p>
+  </div>
+  <div class="sum-grid">
+    <div class="sum-card"><span class="sum-n teal">139</span><div class="sum-label">Total Debutan</div></div>
+    <div class="sum-card"><span class="sum-n gold">21</span><div class="sum-label">Negara Dengan Debutan</div></div>
+    <div class="sum-card"><span class="sum-n rose" id="youngest-stat">15</span><div class="sum-label">Usia Debutan Termuda</div></div>
+  </div>
+  <div id="debuter-list"></div>
+</section>
+</main>
+
+<footer>Thomas &amp; Uber Cup 2026 · Data skuad resmi · 6 edisi (2016–2026) · 299 pemain</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const ALL_YEARS = [2016, 2018, 2020, 2022, 2024, 2026];
+
+const RAW = [{"name":"Chen Boyang","country":"China","flag":"🇨🇳","gender":"M","age":25,"dob":"2000-05-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"He Jiting","country":"China","flag":"🇨🇳","gender":"M","age":28,"dob":"1998-02-19","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Li Shifeng","country":"China","flag":"🇨🇳","gender":"M","age":26,"dob":"2000-01-09","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Liang Weikeng","country":"China","flag":"🇨🇳","gender":"M","age":25,"dob":"2000-11-30","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Liu Yi","country":"China","flag":"🇨🇳","gender":"M","age":22,"dob":"2003-07-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Lu Guangzu","country":"China","flag":"🇨🇳","gender":"M","age":29,"dob":"1996-10-19","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Ren Xiangyu","country":"China","flag":"🇨🇳","gender":"M","age":27,"dob":"1998-10-23","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Shi Yuqi","country":"China","flag":"🇨🇳","gender":"M","age":30,"dob":"1996-02-28","prev_years":[2018,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Wang Chang","country":"China","flag":"🇨🇳","gender":"M","age":24,"dob":"2001-05-07","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Weng Hongyang","country":"China","flag":"🇨🇳","gender":"M","age":26,"dob":"1999-06-18","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Hariharan Amsakarunan","country":"India","flag":"🇮🇳","gender":"M","age":22,"dob":"2003-05-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kiran George","country":"India","flag":"🇮🇳","gender":"M","age":26,"dob":"2000-02-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Dhruv Kapila","country":"India","flag":"🇮🇳","gender":"M","age":26,"dob":"2000-02-01","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Srikanth Kidambi","country":"India","flag":"🇮🇳","gender":"M","age":33,"dob":"1993-02-07","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Prannoy H. S.","country":"India","flag":"🇮🇳","gender":"M","age":33,"dob":"1992-07-17","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Arjun M. R.","country":"India","flag":"🇮🇳","gender":"M","age":28,"dob":"1997-05-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Satwiksairaj Rankireddy","country":"India","flag":"🇮🇳","gender":"M","age":25,"dob":"2000-08-13","prev_years":[2016,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Lakshya Sen","country":"India","flag":"🇮🇳","gender":"M","age":24,"dob":"2001-08-16","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Ayush Shetty","country":"India","flag":"🇮🇳","gender":"M","age":20,"dob":"2005-05-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chirag Shetty","country":"India","flag":"🇮🇳","gender":"M","age":28,"dob":"1997-07-04","prev_years":[2016,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Kiren Milan Deraj","country":"Canada","flag":"🇨🇦","gender":"M","age":23,"dob":"2002-10-19","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Jonathan Lai","country":"Canada","flag":"🇨🇦","gender":"M","age":28,"dob":"1997-09-16","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Victor Lai","country":"Canada","flag":"🇨🇦","gender":"M","age":21,"dob":"2004-12-19","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Kevin Lee","country":"Canada","flag":"🇨🇦","gender":"M","age":27,"dob":"1998-11-10","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Daniel Leung","country":"Canada","flag":"🇨🇦","gender":"M","age":20,"dob":"2005-12-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ty Alexander Lindeman","country":"Canada","flag":"🇨🇦","gender":"M","age":28,"dob":"1997-08-15","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Timothy Lock","country":"Canada","flag":"🇨🇦","gender":"M","age":20,"dob":"2005-11-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Joshua Nguyen","country":"Canada","flag":"🇨🇦","gender":"M","age":20,"dob":"2005-09-09","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Nyl Yakura","country":"Canada","flag":"🇨🇦","gender":"M","age":33,"dob":"1993-02-14","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Brian Yang","country":"Canada","flag":"🇨🇦","gender":"M","age":24,"dob":"2001-11-25","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Rishi Honda Boopathy","country":"Singapore","flag":"🇸🇬","gender":"M","age":16,"dob":"2009-12-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Shrey Dhand","country":"Singapore","flag":"🇸🇬","gender":"M","age":18,"dob":"2007-12-07","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Rizky Hidayat","country":"Singapore","flag":"🇸🇬","gender":"M","age":31,"dob":"1994-05-13","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Andika Ramadiansyah","country":"Singapore","flag":"🇸🇬","gender":"M","age":28,"dob":"1998-01-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ephraim Stephen Sam","country":"Singapore","flag":"🇸🇬","gender":"M","age":20,"dob":"2005-07-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Jack Yu","country":"Singapore","flag":"🇸🇬","gender":"M","age":21,"dob":"2004-09-13","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Frederick Zhao","country":"Singapore","flag":"🇸🇬","gender":"M","age":20,"dob":"2005-08-27","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Takuro Hoki","country":"Japan","flag":"🇯🇵","gender":"M","age":30,"dob":"1995-08-14","prev_years":[2016,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Yugo Kobayashi","country":"Japan","flag":"🇯🇵","gender":"M","age":30,"dob":"1995-07-10","prev_years":[2016,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Kakeru Kumagai","country":"Japan","flag":"🇯🇵","gender":"M","age":24,"dob":"2002-01-05","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kodai Naraoka","country":"Japan","flag":"🇯🇵","gender":"M","age":24,"dob":"2001-06-30","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Hiroki Nishi","country":"Japan","flag":"🇯🇵","gender":"M","age":23,"dob":"2003-03-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kenta Nishimoto","country":"Japan","flag":"🇯🇵","gender":"M","age":31,"dob":"1994-08-30","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Takumi Nomura","country":"Japan","flag":"🇯🇵","gender":"M","age":28,"dob":"1997-08-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yudai Okimoto","country":"Japan","flag":"🇯🇵","gender":"M","age":28,"dob":"1997-08-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yuichi Shimogami","country":"Japan","flag":"🇯🇵","gender":"M","age":28,"dob":"1998-03-05","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yushi Tanaka","country":"Japan","flag":"🇯🇵","gender":"M","age":26,"dob":"1999-10-05","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Koki Watanabe","country":"Japan","flag":"🇯🇵","gender":"M","age":27,"dob":"1999-01-29","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Hiroki Midorikawa","country":"Japan","flag":"🇯🇵","gender":"M","age":25,"dob":"2000-05-17","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Aidil Sholeh","country":"Malaysia","flag":"🇲🇾","gender":"M","age":26,"dob":"2000-01-09","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Aaron Chia","country":"Malaysia","flag":"🇲🇾","gender":"M","age":29,"dob":"1997-02-24","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Goh Sze Fei","country":"Malaysia","flag":"🇲🇾","gender":"M","age":28,"dob":"1997-08-18","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Justin Hoh","country":"Malaysia","flag":"🇲🇾","gender":"M","age":22,"dob":"2004-04-01","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Nur Izzuddin","country":"Malaysia","flag":"🇲🇾","gender":"M","age":28,"dob":"1997-11-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Lee Zii Jia","country":"Malaysia","flag":"🇲🇾","gender":"M","age":28,"dob":"1998-03-29","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Leong Jun Hao","country":"Malaysia","flag":"🇲🇾","gender":"M","age":26,"dob":"1999-07-13","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Man Wei Chong","country":"Malaysia","flag":"🇲🇾","gender":"M","age":26,"dob":"1999-09-05","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Soh Wooi Yik","country":"Malaysia","flag":"🇲🇾","gender":"M","age":28,"dob":"1998-02-17","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Tee Kai Wun","country":"Malaysia","flag":"🇲🇾","gender":"M","age":26,"dob":"2000-04-17","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Oliver Butler","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":21,"dob":"2005-03-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Nadeem Dalvi","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":21,"dob":"2004-09-01","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Alex Green","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":22,"dob":"2003-07-29","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Robin Harper","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":20,"dob":"2005-10-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Harry Huang","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":24,"dob":"2001-08-25","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Samuel Jones","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":22,"dob":"2004-02-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Cholan Kayan","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":23,"dob":"2003-03-06","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Kalyan Manoj","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":16,"dob":"2009-09-02","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Zach Russ","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":25,"dob":"2000-07-03","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Harry Wakefield","country":"England","flag":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","gender":"M","age":20,"dob":"2005-06-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ananda Galvani Daniswara","country":"Finland","flag":"🇫🇮","gender":"M","age":21,"dob":"2004-07-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kalle Koljonen","country":"Finland","flag":"🇫🇮","gender":"M","age":32,"dob":"1994-02-26","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Alvar Melleri","country":"Finland","flag":"🇫🇮","gender":"M","age":20,"dob":"2006-04-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Eliel Melleri","country":"Finland","flag":"🇫🇮","gender":"M","age":22,"dob":"2003-12-31","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Niilo Nyqvist","country":"Finland","flag":"🇫🇮","gender":"M","age":22,"dob":"2004-01-10","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Joakim Oldorff","country":"Finland","flag":"🇫🇮","gender":"M","age":23,"dob":"2002-12-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chi Yu-jen","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":28,"dob":"1997-06-25","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Chiu Hsiang-chieh","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":23,"dob":"2002-11-11","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chou Tien-chen","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":36,"dob":"1990-01-08","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Lee Chia-hao","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":26,"dob":"1999-06-04","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Lee Jhe-huei","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":32,"dob":"1994-03-20","prev_years":[2016,2018,2020,2024],"total_editions":5,"is_debutan":false},{"name":"Lin Chun-yi","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":26,"dob":"1999-10-02","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Liu Kuang-heng","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":22,"dob":"2003-08-15","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Wang Chi-lin","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":31,"dob":"1995-01-18","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Yang Po-han","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":32,"dob":"1994-03-13","prev_years":[2016,2018,2020,2024],"total_editions":5,"is_debutan":false},{"name":"Yang Po-hsuan","country":"Chinese Taipei","flag":"🇹🇼","gender":"M","age":29,"dob":"1996-08-23","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Anders Antonsen","country":"Denmark","flag":"🇩🇰","gender":"M","age":28,"dob":"1997-04-27","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Kim Astrup","country":"Denmark","flag":"🇩🇰","gender":"M","age":34,"dob":"1992-03-06","prev_years":[2018,2022,2024],"total_editions":4,"is_debutan":false},{"name":"William Bøgebjerg","country":"Denmark","flag":"🇩🇰","gender":"M","age":19,"dob":"2006-06-29","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mathias Christiansen","country":"Denmark","flag":"🇩🇰","gender":"M","age":32,"dob":"1994-02-20","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Rasmus Gemke","country":"Denmark","flag":"🇩🇰","gender":"M","age":29,"dob":"1997-01-11","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Ditlev Jæger Holm","country":"Denmark","flag":"🇩🇰","gender":"M","age":28,"dob":"1997-06-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Magnus Johannesen","country":"Denmark","flag":"🇩🇰","gender":"M","age":24,"dob":"2002-02-02","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Rasmus Kjær","country":"Denmark","flag":"🇩🇰","gender":"M","age":27,"dob":"1998-10-04","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Daniel Lundgaard","country":"Denmark","flag":"🇩🇰","gender":"M","age":25,"dob":"2000-07-02","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Anders Skaarup Rasmussen","country":"Denmark","flag":"🇩🇰","gender":"M","age":37,"dob":"1989-02-15","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Mads Vestergaard","country":"Denmark","flag":"🇩🇰","gender":"M","age":24,"dob":"2002-03-11","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Cho Hyeon-woo","country":"South Korea","flag":"🇰🇷","gender":"M","age":19,"dob":"2006-08-29","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Cho Song-hyun","country":"South Korea","flag":"🇰🇷","gender":"M","age":21,"dob":"2004-07-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Choi Ji-hoon","country":"South Korea","flag":"🇰🇷","gender":"M","age":25,"dob":"2001-02-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Jin Yong","country":"South Korea","flag":"🇰🇷","gender":"M","age":23,"dob":"2003-04-08","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Ki Dong-ju","country":"South Korea","flag":"🇰🇷","gender":"M","age":25,"dob":"2001-04-12","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Kim Won-ho","country":"South Korea","flag":"🇰🇷","gender":"M","age":26,"dob":"1999-06-02","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Lee Jong-min","country":"South Korea","flag":"🇰🇷","gender":"M","age":19,"dob":"2006-08-27","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Park Sang-yong","country":"South Korea","flag":"🇰🇷","gender":"M","age":24,"dob":"2001-09-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Seo Seung-jae","country":"South Korea","flag":"🇰🇷","gender":"M","age":28,"dob":"1997-09-04","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Yoo Tae-bin","country":"South Korea","flag":"🇰🇷","gender":"M","age":22,"dob":"2003-12-15","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ludwig Axelsson","country":"Sweden","flag":"🇸🇪","gender":"M","age":22,"dob":"2003-08-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Gustav Björkler","country":"Sweden","flag":"🇸🇪","gender":"M","age":24,"dob":"2002-03-29","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Jesper Borgstedt","country":"Sweden","flag":"🇸🇪","gender":"M","age":24,"dob":"2001-05-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Joel Hansson","country":"Sweden","flag":"🇸🇪","gender":"M","age":24,"dob":"2001-09-25","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Filip Karlborg","country":"Sweden","flag":"🇸🇪","gender":"M","age":24,"dob":"2002-02-16","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kim Linell","country":"Sweden","flag":"🇸🇪","gender":"M","age":21,"dob":"2004-08-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Romeo Makboul","country":"Sweden","flag":"🇸🇪","gender":"M","age":20,"dob":"2006-04-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mio Molin","country":"Sweden","flag":"🇸🇪","gender":"M","age":21,"dob":"2005-03-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Tim Mörk","country":"Sweden","flag":"🇸🇪","gender":"M","age":22,"dob":"2003-07-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Max Svensson","country":"Sweden","flag":"🇸🇪","gender":"M","age":24,"dob":"2002-02-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Fajar Alfian","country":"Indonesia","flag":"🇮🇩","gender":"M","age":31,"dob":"1995-03-07","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Jonatan Christie","country":"Indonesia","flag":"🇮🇩","gender":"M","age":28,"dob":"1997-09-15","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Alwi Farhan","country":"Indonesia","flag":"🇮🇩","gender":"M","age":20,"dob":"2005-05-12","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Muhammad Shohibul Fikri","country":"Indonesia","flag":"🇮🇩","gender":"M","age":26,"dob":"1999-11-16","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Anthony Sinisuka Ginting","country":"Indonesia","flag":"🇮🇩","gender":"M","age":29,"dob":"1996-10-20","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Sabar Karyaman Gutama","country":"Indonesia","flag":"🇮🇩","gender":"M","age":30,"dob":"1996-01-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Raymond Indra","country":"Indonesia","flag":"🇮🇩","gender":"M","age":22,"dob":"2004-04-24","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Muhammad Reza Pahlevi Isfahani","country":"Indonesia","flag":"🇮🇩","gender":"M","age":27,"dob":"1998-08-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Nikolaus Joaquin","country":"Indonesia","flag":"🇮🇩","gender":"M","age":20,"dob":"2005-09-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Zaki Ubaidillah","country":"Indonesia","flag":"🇮🇩","gender":"M","age":18,"dob":"2007-06-26","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Éloi Adam","country":"France","flag":"🇫🇷","gender":"M","age":27,"dob":"1999-03-16","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Maël Cattoen","country":"France","flag":"🇫🇷","gender":"M","age":22,"dob":"2004-02-09","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Alex Lanier","country":"France","flag":"🇫🇷","gender":"M","age":21,"dob":"2005-01-26","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Julien Maio","country":"France","flag":"🇫🇷","gender":"M","age":31,"dob":"1994-05-06","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Christo Popov","country":"France","flag":"🇫🇷","gender":"M","age":24,"dob":"2002-03-08","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Toma Junior Popov","country":"France","flag":"🇫🇷","gender":"M","age":27,"dob":"1998-09-29","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Lucas Renoir","country":"France","flag":"🇫🇷","gender":"M","age":22,"dob":"2004-03-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Léo Rossi","country":"France","flag":"🇫🇷","gender":"M","age":26,"dob":"1999-12-25","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Enogat Roy","country":"France","flag":"🇫🇷","gender":"M","age":22,"dob":"2003-05-05","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"William Villeger","country":"France","flag":"🇫🇷","gender":"M","age":25,"dob":"2000-10-22","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Puritat Arree","country":"Thailand","flag":"🇹🇭","gender":"M","age":23,"dob":"2003-01-28","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chaloempon Charoenkitamorn","country":"Thailand","flag":"🇹🇭","gender":"M","age":29,"dob":"1997-04-15","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Ruttanapak Oupthong","country":"Thailand","flag":"🇹🇭","gender":"M","age":26,"dob":"2000-04-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Dechapol Puavaranukroh","country":"Thailand","flag":"🇹🇭","gender":"M","age":28,"dob":"1997-05-20","prev_years":[2016,2020,2022],"total_editions":4,"is_debutan":false},{"name":"Peeratchai Sukphun","country":"Thailand","flag":"🇹🇭","gender":"M","age":21,"dob":"2004-08-31","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Pakkapon Teeraratsakul","country":"Thailand","flag":"🇹🇭","gender":"M","age":21,"dob":"2004-11-11","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Panitchaphon Teeraratsakul","country":"Thailand","flag":"🇹🇭","gender":"M","age":21,"dob":"2004-11-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Worrapol Thongsa-nga","country":"Thailand","flag":"🇹🇭","gender":"M","age":30,"dob":"1995-10-29","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Kunlavut Vitidsarn","country":"Thailand","flag":"🇹🇭","gender":"M","age":24,"dob":"2001-05-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Tanawat Yimjit","country":"Thailand","flag":"🇹🇭","gender":"M","age":21,"dob":"2004-12-07","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mohamed Abderrahime Belarbi","country":"Algeria","flag":"🇩🇿","gender":"M","age":33,"dob":"1992-08-08","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Adel Hamek","country":"Algeria","flag":"🇩🇿","gender":"M","age":33,"dob":"1992-10-25","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Koceila Mammeri","country":"Algeria","flag":"🇩🇿","gender":"M","age":27,"dob":"1999-02-23","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Youcef Sabri Medel","country":"Algeria","flag":"🇩🇿","gender":"M","age":29,"dob":"1996-07-05","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Mohamed Abdelaziz Ouchefoun","country":"Algeria","flag":"🇩🇿","gender":"M","age":24,"dob":"2001-09-09","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Chen Yufei","country":"China","flag":"🇨🇳","gender":"F","age":28,"dob":"1998-03-01","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Han Yue","country":"China","flag":"🇨🇳","gender":"F","age":27,"dob":"1999-01-18","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Jia Yifan","country":"China","flag":"🇨🇳","gender":"F","age":28,"dob":"1997-06-29","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Li Yijing","country":"China","flag":"🇨🇳","gender":"F","age":24,"dob":"2002-01-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Liu Shengshu","country":"China","flag":"🇨🇳","gender":"F","age":22,"dob":"2004-04-08","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Luo Xumin","country":"China","flag":"🇨🇳","gender":"F","age":23,"dob":"2002-08-05","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Tan Ning","country":"China","flag":"🇨🇳","gender":"F","age":23,"dob":"2003-04-03","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Wang Zhiyi","country":"China","flag":"🇨🇳","gender":"F","age":25,"dob":"2000-04-29","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Xu Wenjing","country":"China","flag":"🇨🇳","gender":"F","age":18,"dob":"2007-07-11","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Zhang Shuxian","country":"China","flag":"🇨🇳","gender":"F","age":26,"dob":"2000-01-02","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Isharani Baruah","country":"India","flag":"🇮🇳","gender":"F","age":22,"dob":"2004-01-04","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Tanisha Crasto","country":"India","flag":"🇮🇳","gender":"F","age":22,"dob":"2003-05-05","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Gayatri Gopichand","country":"India","flag":"🇮🇳","gender":"F","age":23,"dob":"2003-03-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Unnati Hooda","country":"India","flag":"🇮🇳","gender":"F","age":18,"dob":"2007-09-20","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Treesa Jolly","country":"India","flag":"🇮🇳","gender":"F","age":22,"dob":"2003-05-27","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Priya Konjengbam","country":"India","flag":"🇮🇳","gender":"F","age":25,"dob":"2001-03-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Shruti Mishra","country":"India","flag":"🇮🇳","gender":"F","age":23,"dob":"2002-08-13","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Kavipriya Selvam","country":"India","flag":"🇮🇳","gender":"F","age":23,"dob":"2003-02-02","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Tanvi Sharma","country":"India","flag":"🇮🇳","gender":"F","age":17,"dob":"2008-12-22","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Devika Sihag","country":"India","flag":"🇮🇳","gender":"F","age":21,"dob":"2005-04-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"P. V. Sindhu","country":"India","flag":"🇮🇳","gender":"F","age":30,"dob":"1995-07-05","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Simran Singhi","country":"India","flag":"🇮🇳","gender":"F","age":24,"dob":"2002-04-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Mia Blichfeldt","country":"Denmark","flag":"🇩🇰","gender":"F","age":28,"dob":"1997-08-19","prev_years":[2016,2018,2020,2022],"total_editions":5,"is_debutan":false},{"name":"Alexandra Bøje","country":"Denmark","flag":"🇩🇰","gender":"F","age":26,"dob":"1999-12-06","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Christine Busch","country":"Denmark","flag":"🇩🇰","gender":"F","age":25,"dob":"2001-03-15","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Line Christophersen","country":"Denmark","flag":"🇩🇰","gender":"F","age":26,"dob":"2000-01-14","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Line Kjærsfeldt","country":"Denmark","flag":"🇩🇰","gender":"F","age":32,"dob":"1994-04-20","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Anna Klausholm","country":"Denmark","flag":"🇩🇰","gender":"F","age":20,"dob":"2005-06-19","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Amalie Cecilie Kudsk","country":"Denmark","flag":"🇩🇰","gender":"F","age":24,"dob":"2001-09-27","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Simona Pilgaard","country":"Denmark","flag":"🇩🇰","gender":"F","age":22,"dob":"2003-12-19","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Amalie Schulz","country":"Denmark","flag":"🇩🇰","gender":"F","age":24,"dob":"2001-06-26","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Mette Werge","country":"Denmark","flag":"🇩🇰","gender":"F","age":22,"dob":"2003-08-10","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Raiia Almalalha","country":"Ukraine","flag":"🇺🇦","gender":"F","age":17,"dob":"2008-05-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Anastasiia Alymova","country":"Ukraine","flag":"🇺🇦","gender":"F","age":18,"dob":"2007-06-10","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Polina Buhrova","country":"Ukraine","flag":"🇺🇦","gender":"F","age":22,"dob":"2004-01-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yevheniia Kantemyr","country":"Ukraine","flag":"🇺🇦","gender":"F","age":20,"dob":"2005-07-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Maria Koriagina","country":"Ukraine","flag":"🇺🇦","gender":"F","age":18,"dob":"2007-08-09","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Sofiia Lavrova","country":"Ukraine","flag":"🇺🇦","gender":"F","age":20,"dob":"2005-08-28","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mariia Stoliarenko","country":"Ukraine","flag":"🇺🇦","gender":"F","age":21,"dob":"2004-04-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yaroslava Vantsarovska","country":"Ukraine","flag":"🇺🇦","gender":"F","age":19,"dob":"2007-02-23","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Hina Akechi","country":"Japan","flag":"🇯🇵","gender":"F","age":21,"dob":"2005-03-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yuki Fukushima","country":"Japan","flag":"🇯🇵","gender":"F","age":32,"dob":"1993-05-06","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Riko Gunji","country":"Japan","flag":"🇯🇵","gender":"F","age":23,"dob":"2002-07-31","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Arisa Igarashi","country":"Japan","flag":"🇯🇵","gender":"F","age":29,"dob":"1996-08-01","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Rin Iwanaga","country":"Japan","flag":"🇯🇵","gender":"F","age":26,"dob":"1999-05-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mayu Matsumoto","country":"Japan","flag":"🇯🇵","gender":"F","age":30,"dob":"1995-08-07","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Tomoka Miyazaki","country":"Japan","flag":"🇯🇵","gender":"F","age":19,"dob":"2006-08-17","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Kie Nakanishi","country":"Japan","flag":"🇯🇵","gender":"F","age":30,"dob":"1995-12-24","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chiharu Shida","country":"Japan","flag":"🇯🇵","gender":"F","age":28,"dob":"1997-04-29","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Manami Suizu","country":"Japan","flag":"🇯🇵","gender":"F","age":22,"dob":"2003-10-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Akane Yamaguchi","country":"Japan","flag":"🇯🇵","gender":"F","age":28,"dob":"1997-06-06","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Chong Jie Yu","country":"Malaysia","flag":"🇲🇾","gender":"F","age":20,"dob":"2005-12-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Goh Jin Wei","country":"Malaysia","flag":"🇲🇾","gender":"F","age":26,"dob":"2000-01-30","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Letshanaa Karupathevan","country":"Malaysia","flag":"🇲🇾","gender":"F","age":22,"dob":"2003-08-19","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Low Zi Yu","country":"Malaysia","flag":"🇲🇾","gender":"F","age":15,"dob":"2010-08-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Noraqilah Maisarah","country":"Malaysia","flag":"🇲🇾","gender":"F","age":18,"dob":"2007-07-11","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ong Xin Yee","country":"Malaysia","flag":"🇲🇾","gender":"F","age":19,"dob":"2006-10-23","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Pearly Tan","country":"Malaysia","flag":"🇲🇾","gender":"F","age":26,"dob":"2000-03-14","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Thinaah Muralitharan","country":"Malaysia","flag":"🇲🇾","gender":"F","age":28,"dob":"1998-01-03","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Carmen Ting","country":"Malaysia","flag":"🇲🇾","gender":"F","age":19,"dob":"2006-06-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Wong Ling Ching","country":"Malaysia","flag":"🇲🇾","gender":"F","age":22,"dob":"2003-10-07","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Siti Zulaikha","country":"Malaysia","flag":"🇲🇾","gender":"F","age":19,"dob":"2006-07-26","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Neslihan Arın","country":"Turkey","flag":"🇹🇷","gender":"F","age":32,"dob":"1994-02-26","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Özge Bayrak","country":"Turkey","flag":"🇹🇷","gender":"F","age":34,"dob":"1992-02-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Yasemen Bektaş","country":"Turkey","flag":"🇹🇷","gender":"F","age":22,"dob":"2003-08-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Bengisu Erçetin","country":"Turkey","flag":"🇹🇷","gender":"F","age":25,"dob":"2001-01-01","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Zehra Erdem","country":"Turkey","flag":"🇹🇷","gender":"F","age":24,"dob":"2001-06-23","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Nazlıcan İnci","country":"Turkey","flag":"🇹🇷","gender":"F","age":26,"dob":"2000-03-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"İkra Elif Özyiğit","country":"Turkey","flag":"🇹🇷","gender":"F","age":19,"dob":"2006-11-10","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Sinem Yıldız","country":"Turkey","flag":"🇹🇷","gender":"F","age":20,"dob":"2006-04-03","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Amy Ackerman","country":"South Africa","flag":"🇿🇦","gender":"F","age":26,"dob":"1999-05-15","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Elme de Villiers","country":"South Africa","flag":"🇿🇦","gender":"F","age":28,"dob":"1997-11-22","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chloe Lai","country":"South Africa","flag":"🇿🇦","gender":"F","age":34,"dob":"1991-07-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Johanita Scholtz","country":"South Africa","flag":"🇿🇦","gender":"F","age":23,"dob":"2003-03-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Anri Schoonees","country":"South Africa","flag":"🇿🇦","gender":"F","age":22,"dob":"2003-10-24","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Chiu Pin-chian","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":26,"dob":"1999-05-15","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Hsieh Pei-shan","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":28,"dob":"1997-11-22","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Hsu Ya-ching","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":34,"dob":"1991-07-30","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Hsu Yin-hui","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":23,"dob":"2003-03-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Huang Yu-hsun","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":22,"dob":"2003-10-24","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Hung En-tzu","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":24,"dob":"2001-07-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Lin Hsiang-ti","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":27,"dob":"1998-11-20","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Lin Jhih-yun","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":26,"dob":"1999-09-13","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Sung Shuo-yun","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":28,"dob":"1997-06-15","prev_years":[2020,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Sung Yu-hsuan","country":"Chinese Taipei","flag":"🇹🇼","gender":"F","age":23,"dob":"2003-04-08","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Ni Kadek Dhinda Amartya Pratiwi","country":"Indonesia","flag":"🇮🇩","gender":"F","age":19,"dob":"2006-06-13","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Febriana Dwipuji Kusuma","country":"Indonesia","flag":"🇮🇩","gender":"F","age":25,"dob":"2001-02-20","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Amallia Cahaya Pratiwi","country":"Indonesia","flag":"🇮🇩","gender":"F","age":24,"dob":"2001-10-14","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Meilysa Trias Puspita Sari","country":"Indonesia","flag":"🇮🇩","gender":"F","age":21,"dob":"2004-05-11","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Siti Fadia Silva Ramadhanti","country":"Indonesia","flag":"🇮🇩","gender":"F","age":25,"dob":"2000-11-16","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Rachel Allessya Rose","country":"Indonesia","flag":"🇮🇩","gender":"F","age":21,"dob":"2004-06-30","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Febi Setianingrum","country":"Indonesia","flag":"🇮🇩","gender":"F","age":22,"dob":"2004-02-29","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Putri Kusuma Wardani","country":"Indonesia","flag":"🇮🇩","gender":"F","age":23,"dob":"2002-07-20","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Ester Nurumi Tri Wardoyo","country":"Indonesia","flag":"🇮🇩","gender":"F","age":21,"dob":"2004-08-26","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Thalita Ramadhani Wiryawan","country":"Indonesia","flag":"🇮🇩","gender":"F","age":18,"dob":"2007-09-21","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Rachel Chan","country":"Canada","flag":"🇨🇦","gender":"F","age":22,"dob":"2003-11-15","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Catherine Choi","country":"Canada","flag":"🇨🇦","gender":"F","age":24,"dob":"2001-05-01","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Jackie Dent","country":"Canada","flag":"🇨🇦","gender":"F","age":20,"dob":"2005-06-27","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Chloe Hoang","country":"Canada","flag":"🇨🇦","gender":"F","age":20,"dob":"2005-11-23","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Crystal Lai","country":"Canada","flag":"🇨🇦","gender":"F","age":24,"dob":"2001-09-25","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Michelle Li","country":"Canada","flag":"🇨🇦","gender":"F","age":34,"dob":"1991-11-03","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Josephine Wu","country":"Canada","flag":"🇨🇦","gender":"F","age":31,"dob":"1995-01-20","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Eliana Zhang","country":"Canada","flag":"🇨🇦","gender":"F","age":24,"dob":"2001-12-14","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Wen Yu Zhang","country":"Canada","flag":"🇨🇦","gender":"F","age":23,"dob":"2002-08-29","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Jesslyn Carrisia","country":"Australia","flag":"🇦🇺","gender":"F","age":17,"dob":"2009-02-22","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Tiffany Ho","country":"Australia","flag":"🇦🇺","gender":"F","age":28,"dob":"1998-01-06","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Faye Huo","country":"Australia","flag":"🇦🇺","gender":"F","age":17,"dob":"2008-09-28","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Gronya Somerville","country":"Australia","flag":"🇦🇺","gender":"F","age":30,"dob":"1995-05-10","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Victoria Tjonadi","country":"Australia","flag":"🇦🇺","gender":"F","age":17,"dob":"2008-06-11","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Angela Yu","country":"Australia","flag":"🇦🇺","gender":"F","age":23,"dob":"2003-03-08","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"An Se-young","country":"South Korea","flag":"🇰🇷","gender":"F","age":24,"dob":"2002-02-05","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Baek Ha-na","country":"South Korea","flag":"🇰🇷","gender":"F","age":25,"dob":"2000-09-22","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Jeong Na-eun","country":"South Korea","flag":"🇰🇷","gender":"F","age":25,"dob":"2000-06-27","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Kim Ga-eun","country":"South Korea","flag":"🇰🇷","gender":"F","age":28,"dob":"1998-02-07","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Kim Ga-ram","country":"South Korea","flag":"🇰🇷","gender":"F","age":24,"dob":"2002-01-24","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Kim Hye-jeong","country":"South Korea","flag":"🇰🇷","gender":"F","age":28,"dob":"1998-01-03","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Lee Seo-jin","country":"South Korea","flag":"🇰🇷","gender":"F","age":21,"dob":"2004-12-23","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Lee So-hee","country":"South Korea","flag":"🇰🇷","gender":"F","age":31,"dob":"1994-06-14","prev_years":[2016,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Lee Yeon-woo","country":"South Korea","flag":"🇰🇷","gender":"F","age":25,"dob":"2001-01-13","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Sim Yu-jin","country":"South Korea","flag":"🇰🇷","gender":"F","age":26,"dob":"1999-05-13","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Benyapa Aimsaard","country":"Thailand","flag":"🇹🇭","gender":"F","age":23,"dob":"2002-08-29","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Pornpawee Chochuwong","country":"Thailand","flag":"🇹🇭","gender":"F","age":28,"dob":"1998-01-22","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Ratchanok Intanon","country":"Thailand","flag":"🇹🇭","gender":"F","age":31,"dob":"1995-02-05","prev_years":[2016,2018,2020,2022,2024],"total_editions":6,"is_debutan":false},{"name":"Ornnicha Jongsathapornparn","country":"Thailand","flag":"🇹🇭","gender":"F","age":26,"dob":"1999-07-15","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Supanida Katethong","country":"Thailand","flag":"🇹🇭","gender":"F","age":28,"dob":"1997-10-26","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Hathaithip Mijad","country":"Thailand","flag":"🇹🇭","gender":"F","age":18,"dob":"2007-09-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Busanan Ongbamrungphan","country":"Thailand","flag":"🇹🇭","gender":"F","age":30,"dob":"1996-03-22","prev_years":[2018,2020,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Supissara Paewsampran","country":"Thailand","flag":"🇹🇭","gender":"F","age":26,"dob":"1999-11-18","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Jhenicha Sudjaipraparat","country":"Thailand","flag":"🇹🇭","gender":"F","age":27,"dob":"1999-02-18","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Napapakorn Tungkasatan","country":"Thailand","flag":"🇹🇭","gender":"F","age":17,"dob":"2008-10-02","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mihaela Chepisheva","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":21,"dob":"2004-11-27","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Mariya Mitsova","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":29,"dob":"1996-11-21","prev_years":[2016,2018,2022],"total_editions":4,"is_debutan":false},{"name":"Kaloyana Nalbantova","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":20,"dob":"2006-03-06","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Gergana Pavlova","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":22,"dob":"2003-07-27","prev_years":[2022],"total_editions":2,"is_debutan":false},{"name":"Elena Popivanova","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":15,"dob":"2010-06-01","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Tsvetina Popivanova","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":20,"dob":"2005-07-01","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Hristomira Popovska","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":25,"dob":"2000-09-05","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Gabriela Stoeva","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":31,"dob":"1994-07-15","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Stefani Stoeva","country":"Bulgaria","flag":"🇧🇬","gender":"F","age":30,"dob":"1995-09-23","prev_years":[2016,2018,2022,2024],"total_editions":5,"is_debutan":false},{"name":"Clara Azurmendi","country":"Spain","flag":"🇪🇸","gender":"F","age":27,"dob":"1998-05-04","prev_years":[2016,2022,2024],"total_editions":4,"is_debutan":false},{"name":"Nikol Carulla","country":"Spain","flag":"🇪🇸","gender":"F","age":20,"dob":"2005-07-30","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Inés Costero","country":"Spain","flag":"🇪🇸","gender":"F","age":20,"dob":"2006-03-16","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Carmen Maria Jiménez","country":"Spain","flag":"🇪🇸","gender":"F","age":20,"dob":"2006-02-04","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Paula López","country":"Spain","flag":"🇪🇸","gender":"F","age":26,"dob":"1999-10-07","prev_years":[2022,2024],"total_editions":3,"is_debutan":false},{"name":"Lucía Rodríguez","country":"Spain","flag":"🇪🇸","gender":"F","age":22,"dob":"2004-03-08","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Ania Setién","country":"Spain","flag":"🇪🇸","gender":"F","age":23,"dob":"2003-03-06","prev_years":[2024],"total_editions":2,"is_debutan":false},{"name":"Cristina Teruel","country":"Spain","flag":"🇪🇸","gender":"F","age":20,"dob":"2005-06-12","prev_years":[],"total_editions":1,"is_debutan":true},{"name":"Amaia Torralba","country":"Spain","flag":"🇪🇸","gender":"F","age":21,"dob":"2004-06-18","prev_years":[],"total_editions":1,"is_debutan":true}];
+
+// ── STATE ──────────────────────────────────────────────────────
+let genderFilter = 'all';
+let vetPage = 1;
+const VET_PER_PAGE = 25;
+
+function setGender(g) {
+  genderFilter = g;
+  vetPage = 1;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('f-'+g).classList.add('on');
+  renderVeterans();
+}
+
+function getVeteranData() {
+  const q = document.getElementById('vet-search').value.toLowerCase();
+  return RAW
+    .filter(p => !p.is_debutan)
+    .filter(p => genderFilter === 'all' || p.gender === genderFilter)
+    .filter(p => !q || p.name.toLowerCase().includes(q) || p.country.toLowerCase().includes(q))
+    .sort((a,b) => b.total_editions - a.total_editions || a.name.localeCompare(b.name));
+}
+
+function yearDots(years, isCurrent) {
+  return ALL_YEARS.map(y => {
+    if (y === 2026) return `<span class="year-pip yp-cur">26</span>`;
+    if (years.includes(y)) return `<span class="year-pip yp-on">'${String(y).slice(2)}</span>`;
+    return `<span class="year-pip yp-off">'${String(y).slice(2)}</span>`;
+  }).join('');
+}
+
+function streakVis(years) {
+  const yrs = [...years, 2026];
+  return `<div class="streak-vis">${ALL_YEARS.map(y => 
+    `<div class="sv-seg ${yrs.includes(y)?'sv-on':'sv-off'}"></div>`
+  ).join('')}</div>`;
+}
+
+function renderVeterans() {
+  const data = getVeteranData();
+  const total = data.length;
+  const start = (vetPage - 1) * VET_PER_PAGE;
+  const slice = data.slice(start, start + VET_PER_PAGE);
+
+  document.getElementById('vet-body').innerHTML = slice.map((p, i) => {
+    const rank = start + i + 1;
+    const rCls = rank <= 3 ? `r${rank}` : 'rn';
+    const gCls = p.gender === 'M' ? 'gender-m' : 'gender-f';
+    const gIco = p.gender === 'M' ? '♂' : '♀';
+    return `<tr>
+      <td class="rank-cell"><span class="rbadge ${rCls}">${rank}</span></td>
+      <td><div class="name-cell"><div class="pname">${p.name}</div></div></td>
+      <td><span style="font-size:18px">${p.flag}</span> <span style="font-size:13px;color:var(--muted2)">${p.country}</span></td>
+      <td><span class="age-badge">${p.age ?? '?'}</span> <span class="${gCls}" style="font-size:12px">${gIco}</span></td>
+      <td><div class="editions-cell">${p.total_editions}<span class="editions-sub">×</span></div></td>
+      <td>${yearDots(p.prev_years)}</td>
+      <td>${streakVis(p.prev_years)}</td>
+    </tr>`;
+  }).join('');
+
+  const pages = Math.ceil(total / VET_PER_PAGE);
+  const pag = document.getElementById('vet-pag');
+  if (pages <= 1) { pag.innerHTML = ''; return; }
+  pag.innerHTML = Array.from({length: pages}, (_,i) => i+1).map(p =>
+    `<button class="pg-btn ${p===vetPage?'on':''}" onclick="vetPage=${p};renderVeterans()">${p}</button>`
+  ).join('');
+}
+
+// ── LEGENDS ────────────────────────────────────────────────────
+function renderLegends() {
+  const legends = RAW.filter(p => p.total_editions === 6);
+  document.getElementById('legend-grid').innerHTML = legends
+    .sort((a,b) => a.name.localeCompare(b.name))
+    .map(p => `
+    <div class="lcard">
+      <div class="lcard-flag">${p.flag}</div>
+      <div class="lcard-name">${p.name}</div>
+      <div class="lcard-country">${p.country} · <span style="color:${p.gender==='M'?'var(--male)':'var(--female)'};font-size:11px">${p.gender==='M'?'♂ Putra':'♀ Putri'}</span></div>
+      <span class="lcard-age">${p.age} th</span>
+      <div class="lcard-years">${ALL_YEARS.map(y => `<span class="year-pip yp-cur">'${String(y).slice(2)}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ── DEBUTERS ────────────────────────────────────────────────────
+function renderDebuters() {
+  const debuters = RAW.filter(p => p.is_debutan);
+  const byCountry = {};
+  debuters.forEach(p => {
+    if (!byCountry[p.country]) byCountry[p.country] = {flag: p.flag, players: []};
+    byCountry[p.country].players.push(p);
+  });
+  const sorted = Object.entries(byCountry).sort((a,b) => b[1].players.length - a[1].players.length);
+  
+  document.getElementById('debuter-list').innerHTML = sorted.map(([country, {flag, players}]) => {
+    const playerCards = players.map(p => {
+      const gCls = p.gender === 'M' ? 'gender-m' : 'gender-f';
+      const gLabel = p.gender === 'M' ? '♂' : '♀';
+      return `<div class="dcard">
+        <div class="dcard-name">${p.name}</div>
+        <div class="dcard-meta">
+          <span class="dcard-age">${p.age ?? '?'} th</span>
+          <span class="dcard-gender ${gCls}">${gLabel}</span>
+        </div>
+        <div class="dcard-debut">★ Debut TUC 2026</div>
+      </div>`;
+    }).join('');
+    return `<div class="country-section">
+      <div class="cs-header" onclick="toggleCountry(this)">
+        <span class="cs-flag">${flag}</span>
+        <span class="cs-country-name">${country}</span>
+        <span class="cs-count">${players.length} debutan</span>
+      </div>
+      <div class="cs-body">${playerCards}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCountry(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('collapsed');
+}
+
+// ── SECTIONS ────────────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const idx = ['veterans','legends','debuters'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+}
+
+// ── INIT ────────────────────────────────────────────────────────
+document.getElementById('f-all').classList.add('on');
+renderVeterans();
+renderLegends();
+renderDebuters();
+</script>
+</body>
+</html>
